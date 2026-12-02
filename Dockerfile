@@ -1,4 +1,4 @@
-FROM docker.io/polinux/mkdocs:1.5.2 AS builder
+FROM docker.io/squidfunk/mkdocs-material:9.6.23 AS builder
 
 WORKDIR /tmp
 
@@ -8,7 +8,7 @@ RUN pip install mkdocs-material mkdocs-awesome-pages-plugin
 
 RUN mkdocs build
 
-FROM nginx:1.17.1-alpine
+FROM nginx:1.29-alpine
 
 COPY --from=builder /tmp/site /usr/share/nginx/html
 

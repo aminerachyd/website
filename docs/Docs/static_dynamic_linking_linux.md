@@ -445,5 +445,6 @@ Note that syscalls can be called otherwise using the `syscall` function.
 This function takes as arguments the syscall number (constants like SYS_write) and the arguments for that syscall.
 
 There are two common ways syscalls reach the kernel:
- - Via the `syscall()` function in libc. This is a dynamic symbol which can be overriden by LD_PRELOAD.
- - Via the `syscall` CPU instruction. This is used internally by glibc or can be invoked manually when writing inline assembly. Calling the assembly instruction bypasses all libraries, it is thus not possible to intercept it using LD_PRELOAD
+
+- Via the `syscall()` function in libc. This is a dynamic symbol that can be overridden using `LD_PRELOAD`.
+- Via the `syscall` CPU instruction. This is used internally by glibc or can be invoked manually in inline assembly. Calling the instruction bypasses all libraries, so it cannot be intercepted using `LD_PRELOAD`.

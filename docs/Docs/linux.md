@@ -18,7 +18,7 @@ I have a cronjob setup on RPI to periodically install updates, so something prob
 
 A special filesystem used for running binaries in formats other the native one (typically running x86 binaries with QEMU on the ARM RPI).
 
-### Symtoms
+### Symptoms
 
 - Couldn't connect to RPI over wifi (NetworkManager down)
 - Docker daemon unable to start
@@ -27,7 +27,7 @@ A special filesystem used for running binaries in formats other the native one (
 The first service is the one responsible for mounting /sys/proc/fs/binfmt_misc, and it failed by printing the error:
 `unknown filesystem type 'binfmt_misc'`.
 
-This typically means that the filesytem is not recognized.
+This typically means that the filesystem is not recognized.
 
 When we check if it's loaded with modprobe, we get the error:
 
@@ -65,12 +65,9 @@ sudo reboot
 
 ## System Administration & Services
 
-### systemd Explained
-```
-
 Alternatively, the kernel module could be downloaded and installed separately without re-installing the whole kernel.
 
-## systemd explained
+### systemd Explained
 
 Notes from [this video](https://www.youtube.com/watch?v=Kzpm-rGAXos).
 
@@ -237,7 +234,7 @@ tuned-adm profile <PROFILE_NAME>
 
 ### Syscalls Tracing
 
-Note: `strace` prints its output to stderr to avoid mixing it with the output of the *traced command*, we need to forward that output to stdout.
+Note: `strace` prints its output to stderr to avoid mixing it with the output of the _traced command_, we need to forward that output to stdout.
 
 - Trace filesystem syscalls, replacing all file descriptors by file paths and grepping:
 
@@ -274,10 +271,6 @@ resize2fs /dev/<DISK_NAME_PARTITION_NO>
 Miscellaneous stuff noted from [this video](https://www.youtube.com/watch?v=HdM04UBNcgE).
 
 ### free
-
-```bash
-# This is printed in mebibytes
-~ free -h```
 
 ```bash
 # This is printed in mebibytes

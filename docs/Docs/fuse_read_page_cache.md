@@ -16,6 +16,7 @@ This reading has been done to understand how a filesystem, in particular FUSE on
 ## FUSE Basics
 
 ### File Operations
+
 ```c
 static const struct file_operations fuse_file_operations = {
 	.llseek		= fuse_file_llseek,
@@ -38,6 +39,7 @@ static const struct file_operations fuse_file_operations = {
 	.copy_file_range = fuse_copy_file_range,
 };
 ```
+
 The `.read_iter` interface is the one used to read files once they are opened.
 
 The FUSE driver doesn't implement the `.read` operation, so the `.read_iter` is used by the Kernel ([check vfs_read operation](https://elixir.bootlin.com/linux/v5.14/source/fs/read_write.c#L493-L496)) as it's a slightly more modern alternative than the legacy `.read`.
@@ -47,6 +49,7 @@ The FUSE driver doesn't implement the `.read` operation, so the `.read_iter` is 
 ## FUSE Read Implementation
 
 ### fuse_file_read_iter
+
 ```c
 static ssize_t fuse_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
 {
@@ -72,6 +75,7 @@ To read while trying to use the page cache, we have to use a "no DIRECT_IO" flag
 ---
 
 ### fuse_cache_read_iter
+
 ```c
 static ssize_t fuse_cache_read_iter(struct kiocb *iocb, struct iov_iter *to)
 {
@@ -102,6 +106,8 @@ This in turn does some checks and ultimately calls the `generic_file_read_iter` 
 ## Page Cache Interaction
 
 ### generic_file_read_iter
+
+```c
 ssize_t generic_file_read_iter(struct kiocb *iocb, struct iov_iter *iter)
 {
 	size_t count = iov_iter_count(iter);
@@ -158,6 +164,7 @@ ssize_t generic_file_read_iter(struct kiocb *iocb, struct iov_iter *iter)
 ```
 
 By the end this routine calls the `filemap_read` routine which initiates the chain to [read from the pagecache](https://elixir.bootlin.com/linux/v5.14/source/mm/filemap.c#L2519):
+
 ```c
 ssize_t filemap_read(struct kiocb *iocb, struct iov_iter *iter,
 		ssize_t already_read)
@@ -350,7 +357,9 @@ Another routine to probably probe which could be interesting is: [pagecache_get_
 However there is no straightforward entrypoing to the `pagecache_get_page` routine as it is invoked manually by some file system operations in the Kernel 5.14.
 
 In Kernel 5.14 there is also the [page_cache_sync_readahead](https://elixir.bootlin.com/linux/v5.14/source/include/linux/pagemap.h#L879) routine:
+
 ```
  * page_cache_sync_readahead() should be called when a cache miss happened: * it will submit the read.  The readahead logic may decide to piggyback more * pages onto the read request if access patterns suggest it will improve * performance.
 ```
+
 But since it's inlined, it is not traceable.
